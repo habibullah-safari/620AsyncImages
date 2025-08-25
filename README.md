@@ -3,7 +3,7 @@
 
 # Descriptive title of your app
 
-Your name
+Habibullah Safari
 
 ## Overview
 
@@ -15,12 +15,19 @@ embed it using markdown syntax so it displays when someone visits your repo on G
 ### Stakeholder Requirements
 
 This is where you should document your understanding of requirements ('the spec') 
+* As far as I understood the Stakeholder requires an interactive web page where the user can play an imposter game. which means the user is shown batchese of 4 pictures which are fetched from APIs to indicate the imposter one out of 4. And then the user can select 1 or many pictures then click on the score button which will show either the answer is correct or not.
+
+* Fetching APIs
+* handling promises 
+* using localStorage and cache
+* Dom manipulation  
 
 ## Setup
 
 What does someone have to do to set up and run the app locally after they clone the repo?
 What if they want to check code style at the command-line?
 
+* After cloning the project one 
 ## Credits
 
 Cite external sources and what they helped you with. 
