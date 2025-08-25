@@ -62,11 +62,14 @@ function shuffleLocalStorage(maxSwaps = 20) {
   }
 }
 
+
+
 const imageSection = document.getElementById('images');
 const errorPara = document.getElementsByClassName('error');
-const image = document.createElement('img');
+
 function fetchDogImage(){
     // fetch image 
+    
     fetch('https://dog.ceo/api/breeds/image/random')
       .then(response => {
         if(!response.ok){
@@ -76,8 +79,11 @@ function fetchDogImage(){
       })
       // data is the jsonified version of the response
       .then(data =>{
-        image.src = data.message;
+       
+        //imageSection.appendChild(image);
+        const image = document.createElement('img');
         imageSection.appendChild(image);
+        image.src = data.message;
         errorPara.textContent = '';
       })
       .catch( error => {
@@ -85,13 +91,40 @@ function fetchDogImage(){
         errorPara.textContent = `Error:${error.message}`;
       });
   }
-  const intervalId = setInterval(fetchDogImage, 2000);
-
-  // setTimeout( ()=> {
-  //   // stop calling 
-  //   clearInterval(intervalId);
-  // }, 15000  );
 
   function createBatch(){
     
   }
+
+
+  function fetchBearImage(){
+    // fetch image 
+    fetch('https://placebear.com/200/300')
+      .then(response => {
+        if(!response.ok){
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data =>{
+        const image = document.createElement('img');
+        imageSection.appendChild(image);
+        image.src = data.message;
+        errorPara.textContent = '';
+      })
+      .catch( error => {
+        console.error('fetch error', error);
+        errorPara.textContent = `Error:${error.message}`;
+      });
+
+  }
+
+  const dogImageInterval = setInterval(fetchDogImage, 2000);
+  const bearImageInterval = setInterval(fetchBearImage(), 3000);
+
+  setTimeout( ()=> {
+    // stop calling 
+    clearInterval(dogImageInterval);
+    clearInterval(bearImageInterval);
+    imageSection.remove();
+  }, 15000  );
