@@ -61,3 +61,37 @@ function shuffleLocalStorage(maxSwaps = 20) {
     localStorage.setItem(key2, temp);
   }
 }
+
+const imageSection = document.getElementById('images');
+const errorPara = document.getElementsByClassName('error');
+const image = document.createElement('img');
+function fetchDogImage(){
+    // fetch image 
+    fetch('https://dog.ceo/api/breeds/image/random')
+      .then(response => {
+        if(!response.ok){
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      // data is the jsonified version of the response
+      .then(data =>{
+        image.src = data.message;
+        imageSection.appendChild(image);
+        errorPara.textContent = '';
+      })
+      .catch( error => {
+        console.error('fetch error', error);
+        errorPara.textContent = `Error:${error.message}`;
+      });
+  }
+  const intervalId = setInterval(fetchDogImage, 2000);
+
+  // setTimeout( ()=> {
+  //   // stop calling 
+  //   clearInterval(intervalId);
+  // }, 15000  );
+
+  function createBatch(){
+    
+  }

@@ -12,22 +12,33 @@ Briefly summarize what this app does.
 Please include a screenshot (save the image file in your repo and then 
 embed it using markdown syntax so it displays when someone visits your repo on GitLab)
 
+* This web app is going to be a game of spotting an imposter image out of an image batch.
+
 ### Stakeholder Requirements
 
 This is where you should document your understanding of requirements ('the spec') 
-* As far as I understood the Stakeholder requires an interactive web page where the user can play an imposter game. which means the user is shown batchese of 4 pictures which are fetched from APIs to indicate the imposter one out of 4. And then the user can select 1 or many pictures then click on the score button which will show either the answer is correct or not.
 
-* Fetching APIs
-* handling promises 
-* using localStorage and cache
-* Dom manipulation  
+* As far as I understood the Stakeholder requires an interactive web page where the user can play an imposter game. which means the user is shown batchese of 4 pictures which are fetched from APIs to indicate the imposter one out of 4. And then the user can select 1 or many pictures then click on the score button which will show either the answer is correct or not. The game ends when all the images are cleared from the screen. The score is always possible to check during the game. 
+
+### Fetching APIs 
+* fetch and make batches of 4 timing
+* handle no response
+* handle error in fetch
+* handling promises  
+
+* using localStorage and cache (when fetches are done then keep the data in the memory)
+* Dom manipulation (button, sections to add images)
+* Dom manipulation (when the images are selected the wrong answer (red background) right answer (green))
+* managing the function to work asynchorously so there is not much of heavy work on the cpu and the web page itself.
+* managing timers (intervals and timeouts)
+* clean, readable, maintainable code as much as possible.
 
 ## Setup
 
 What does someone have to do to set up and run the app locally after they clone the repo?
 What if they want to check code style at the command-line?
 
-* After cloning the project one 
+* After cloning the project one should ...
 ## Credits
 
 Cite external sources and what they helped you with. 
