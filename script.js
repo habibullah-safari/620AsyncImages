@@ -1,5 +1,11 @@
 'use strict';
 
+const errorPara = document.getElementsByClassName('error');
+const scoreButton = document.getElementById('score');
+scoreButton.addEventListener('click', displayChart);
+//createScoreButton();
+
+
 function displayChart() {
   // this is a inline eslint setting to ignore the Chart global variable
   /* global Chart */
@@ -61,9 +67,6 @@ function shuffleLocalStorage(maxSwaps = 20) {
     localStorage.setItem(key2, temp);
   }
 }
-//===============================================================
-
-
 //=======================================================================
 
 function fetchDogImage(){
@@ -118,14 +121,21 @@ function fetchDogImage(){
     originalPic2.src = "./assets/originals/nature-2.jpg";
     imposterPic.src = "./assets/imposters/imposter-1.jpg";
     
-    
     batchDiv.appendChild(originalPic0);
     batchDiv.appendChild(originalPic1);  
     batchDiv.appendChild(originalPic2);  
     batchDiv.appendChild(imposterPic);   
 
     imageSection.appendChild(batchDiv);
-    const errorPara = document.getElementsByClassName('error');
   }
 
-  createBatch();
+  const batchInterval = setInterval(createBatch, 3000);
+  setTimeout( ()=> {
+    clearInterval(batchInterval);
+  }, 15000 );
+
+
+  // function createScoreButton(){
+  //   const button = document.createElement('button');
+  //   const main = document.getElement
+  // }
