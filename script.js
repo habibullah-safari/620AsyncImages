@@ -65,7 +65,7 @@ function shuffleLocalStorage(maxSwaps = 20) {
 
 
 const imageSection = document.getElementById('images');
-const errorPara = document.getElementsByClassName('error');
+const errorPara = document.getElementsByClassName('error')[0];
 
 function fetchDogImage(){
     // fetch image 
@@ -104,18 +104,15 @@ function fetchDogImage(){
         if(!response.ok){
           throw new Error(`HTTP error! status: ${response.status}`);
         }
-        return response.json();
-      })
-      .then(data =>{
         const image = document.createElement('img');
         imageSection.appendChild(image);
-        image.src = data.message;
+        image.src = 'https://placebear.com/200/300';
         errorPara.textContent = '';
       })
       .catch( error => {
         console.error('fetch error', error);
         errorPara.textContent = `Error:${error.message}`;
-      });
+      }); 
 
   }
 

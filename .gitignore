@@ -6,3 +6,5 @@
 .minttyrc
 .ssh/
 **/dist/
+
+**/.DS_Store
