@@ -68,6 +68,7 @@ function shuffleLocalStorage(maxSwaps = 20) {
 
 function fetchDogImage(){
     // fetch image 
+    
     fetch('https://dog.ceo/api/breeds/image/random')
       .then(response => {
         if(!response.ok){
@@ -77,8 +78,11 @@ function fetchDogImage(){
       })
       // data is the jsonified version of the response
       .then(data =>{
-        image.src = data.message;
+       
+        //imageSection.appendChild(image);
+        const image = document.createElement('img');
         imageSection.appendChild(image);
+        image.src = data.message;
         errorPara.textContent = '';
       })
       .catch( error => {
