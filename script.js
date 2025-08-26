@@ -100,8 +100,16 @@ function fetchDogImage(){
 
   function createBatch(){
     const imageSection = document.getElementById('images');
-    const image = document.createElement('img');
+    const image1 = document.createElement('img');
+    const image2 = document.createElement('img');
+    const image3 = document.createElement('img');
+    const image4 = document.createElement('img');
+    image1.src = "./assets/nature-1";
+    image2.src = "./assets/nature-2";
+    image3.src = "./assets/nature-3";
+    image4.src = "./assets/nature-4";
     const errorPara = document.getElementsByClassName('error');
+    
 
 
     
