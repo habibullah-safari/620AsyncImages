@@ -61,10 +61,11 @@ function shuffleLocalStorage(maxSwaps = 20) {
     localStorage.setItem(key2, temp);
   }
 }
+//===============================================================
 
-const imageSection = document.getElementById('images');
-const errorPara = document.getElementsByClassName('error');
-const image = document.createElement('img');
+
+//=======================================================================
+
 function fetchDogImage(){
     // fetch image 
     fetch('https://dog.ceo/api/breeds/image/random')
@@ -85,7 +86,8 @@ function fetchDogImage(){
         errorPara.textContent = `Error:${error.message}`;
       });
   }
-  const intervalId = setInterval(fetchDogImage, 2000);
+
+  //const intervalId = setInterval(fetchDogImage, 2000);
 
   // setTimeout( ()=> {
   //   // stop calling 
@@ -93,5 +95,10 @@ function fetchDogImage(){
   // }, 15000  );
 
   function createBatch(){
+    const imageSection = document.getElementById('images');
+    const image = document.createElement('img');
+    const errorPara = document.getElementsByClassName('error');
+
+
     
   }
