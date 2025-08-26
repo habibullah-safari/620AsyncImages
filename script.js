@@ -5,6 +5,9 @@ const scoreButton = document.getElementById('score');
 scoreButton.addEventListener('click', displayChart);
 //createScoreButton();
 
+let correctAnswers = 0;
+let incorrectAnswers = 0 ; 
+
 
 function displayChart() {
   // this is a inline eslint setting to ignore the Chart global variable
@@ -80,13 +83,14 @@ function fetchDogImage(){
         return response.json();
       })
       // data is the jsonified version of the response
-      .then(data =>{
-       
+      
+      .then(data =>{ 
         //imageSection.appendChild(image);
-        const image = document.createElement('img');
-        imageSection.appendChild(image);
-        image.src = data.message;
-        errorPara.textContent = '';
+        //const image = document.createElement('img');
+        //imageSection.appendChild(image);
+        //image.src = data.message;
+        //errorPara.textContent = '';
+        return data.message;
       })
       .catch( error => {
         console.error('fetch error', error);
@@ -101,7 +105,7 @@ function fetchDogImage(){
   //   clearInterval(intervalId);
   // }, 15000  );
 
-  function createBatch(){
+    function createBatch(){
     const imageSection = document.getElementById('images');
     
     const batchDiv = document.createElement('div');
@@ -116,11 +120,12 @@ function fetchDogImage(){
     const imposterPic = document.createElement('img');
     imposterPic.classList.add('batch-item');
     
-    originalPic0.src = "./assets/originals/nature-0.jpg";
+    // originalPic0.src = "./assets/originals/nature-0.jpg";
     originalPic1.src = "./assets/originals/nature-1.jpg";
     originalPic2.src = "./assets/originals/nature-2.jpg";
     imposterPic.src = "./assets/imposters/imposter-1.jpg";
     
+    originalPic0.src = fetchDogImage();
     batchDiv.appendChild(originalPic0);
     batchDiv.appendChild(originalPic1);  
     batchDiv.appendChild(originalPic2);  
@@ -139,3 +144,5 @@ function fetchDogImage(){
   //   const button = document.createElement('button');
   //   const main = document.getElement
   // }
+
+  
