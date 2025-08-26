@@ -100,17 +100,32 @@ function fetchDogImage(){
 
   function createBatch(){
     const imageSection = document.getElementById('images');
-    const image1 = document.createElement('img');
-    const image2 = document.createElement('img');
-    const image3 = document.createElement('img');
-    const image4 = document.createElement('img');
-    image1.src = "./assets/nature-1";
-    image2.src = "./assets/nature-2";
-    image3.src = "./assets/nature-3";
-    image4.src = "./assets/nature-4";
+    
+    const batchDiv = document.createElement('div');
+    batchDiv.classList.add('image-batch');
+
+    const originalPic0 = document.createElement('img');
+    originalPic0.classList.add('batch-item');
+    const originalPic1 = document.createElement('img');
+    originalPic1.classList.add('batch-item');
+    const originalPic2 = document.createElement('img');
+    originalPic2.classList.add('batch-item');
+    const imposterPic = document.createElement('img');
+    imposterPic.classList.add('batch-item');
+    
+    originalPic0.src = "./assets/originals/nature-0.jpg";
+    originalPic1.src = "./assets/originals/nature-1.jpg";
+    originalPic2.src = "./assets/originals/nature-2.jpg";
+    imposterPic.src = "./assets/imposters/imposter-1.jpg";
+    
+    
+    batchDiv.appendChild(originalPic0);
+    batchDiv.appendChild(originalPic1);  
+    batchDiv.appendChild(originalPic2);  
+    batchDiv.appendChild(imposterPic);   
+
+    imageSection.appendChild(batchDiv);
     const errorPara = document.getElementsByClassName('error');
-    
-
-
-    
   }
+
+  createBatch();
