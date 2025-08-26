@@ -98,26 +98,17 @@ function fetchDogImage(){
 
 
   function fetchBearImage(){
-    // fetch image 
-    fetch('https://placebear.com/200/300')
-      .then(response => {
-        if(!response.ok){
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
+    //fetch('https://placebear.com/200/300')
+      
         const image = document.createElement('img');
         imageSection.appendChild(image);
-        image.src = 'https://placebear.com/200/300';
+        image.src = 'https://placebear.com/g/200/300' ;
         errorPara.textContent = '';
-      })
-      .catch( error => {
-        console.error('fetch error', error);
-        errorPara.textContent = `Error:${error.message}`;
-      }); 
-
-  }
+    }
 
   const dogImageInterval = setInterval(fetchDogImage, 2000);
-  const bearImageInterval = setInterval(fetchBearImage(), 3000);
+  // fetchBear() with parenthesis would fire right away
+  const bearImageInterval = setInterval(fetchBearImage, 3000);
 
   setTimeout( ()=> {
     // stop calling 
