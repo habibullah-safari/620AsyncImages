@@ -135,7 +135,7 @@ function fetchDogImage(element){
     const originalPic2 = document.createElement('img');
     originalPic2.classList.add('batch-item');
     const imposterPic = document.createElement('img');
-    imposterPic.classList.add('batch-item');
+    imposterPic.classList.add('batch-item', 'imposter');
     
     // originalPic0.src = "./assets/originals/nature-0.jpg";
     //originalPic1.src = "./assets/originals/nature-1.jpg";
@@ -151,6 +151,15 @@ function fetchDogImage(element){
     batchDiv.appendChild(originalPic1);  
     batchDiv.appendChild(originalPic2);  
     batchDiv.appendChild(imposterPic);   
+
+    batchDiv.addEventListener('click', (event)=> {
+      if (event.target.tagName !== 'IMG') return;
+      if (event.target.classList.contains('imposter') ){
+        correctAnswers++;
+      }else{
+        incorrectAnswers++;
+      }
+    });
 
     imageSection.appendChild(batchDiv);
   }
