@@ -72,7 +72,7 @@ function shuffleLocalStorage(maxSwaps = 20) {
 }
 //=======================================================================
 
-function fetchDogImage(){
+function fetchDogImage(element){
     // fetch image 
     
     fetch('https://dog.ceo/api/breeds/image/random')
@@ -88,9 +88,9 @@ function fetchDogImage(){
         //imageSection.appendChild(image);
         //const image = document.createElement('img');
         //imageSection.appendChild(image);
-        //image.src = data.message;
+        element.src = data.message;
         //errorPara.textContent = '';
-        return data.message;
+       
       })
       .catch( error => {
         console.error('fetch error', error);
@@ -104,6 +104,23 @@ function fetchDogImage(){
   //   // stop calling 
   //   clearInterval(intervalId);
   // }, 15000  );
+
+  // function fetchImposterImage(imageElement){
+  //   // fetch image 
+  //   fetch('https://placebear.com/200/300')
+  //     .then(response => {
+  //       if(!response.ok){
+  //         throw new Error(`HTTP error! status: ${response.status}`);
+  //       }     
+  //       imageElement.src = response;
+  //     })
+  //     .catch( error => {
+  //       console.error('fetch error', error);
+  //       errorPara.textContent = `Error:${error.message}`;
+  //     }); 
+
+  // }
+
 
     function createBatch(){
     const imageSection = document.getElementById('images');
@@ -121,11 +138,15 @@ function fetchDogImage(){
     imposterPic.classList.add('batch-item');
     
     // originalPic0.src = "./assets/originals/nature-0.jpg";
-    originalPic1.src = "./assets/originals/nature-1.jpg";
-    originalPic2.src = "./assets/originals/nature-2.jpg";
-    imposterPic.src = "./assets/imposters/imposter-1.jpg";
+    //originalPic1.src = "./assets/originals/nature-1.jpg";
+    //originalPic2.src = "./assets/originals/nature-2.jpg";
+    //imposterPic.src = "./assets/imposters/imposter-1.jpg";
     
-    originalPic0.src = fetchDogImage();
+    fetchDogImage(originalPic0);
+    fetchDogImage(originalPic1);
+    fetchDogImage(originalPic2);
+    imposterPic.src = "https://placebear.com/200/300";
+
     batchDiv.appendChild(originalPic0);
     batchDiv.appendChild(originalPic1);  
     batchDiv.appendChild(originalPic2);  
