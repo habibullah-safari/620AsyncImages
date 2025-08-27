@@ -147,10 +147,16 @@ function fetchDogImage(element){
     fetchDogImage(originalPic2);
     imposterPic.src = "https://placebear.com/200/300";
 
-    batchDiv.appendChild(originalPic0);
-    batchDiv.appendChild(originalPic1);  
-    batchDiv.appendChild(originalPic2);  
-    batchDiv.appendChild(imposterPic);   
+    const imageArray = [originalPic0,originalPic1, originalPic2, imposterPic];
+    // Math.random() returns 0 to 1 
+    // Math.random() - 0.5 returns -0.5 to +0.5 wich means a and b are going to have different values eachtime.
+    imageArray.sort( ()=> Math.random() - 0.5);
+    imageArray.forEach(img => batchDiv.appendChild(img) );
+
+    // batchDiv.appendChild(originalPic0);
+    // batchDiv.appendChild(originalPic1);  
+    // batchDiv.appendChild(originalPic2);  
+    // batchDiv.appendChild(imposterPic);   
 
     batchDiv.addEventListener('click', (event)=> {
       if (event.target.tagName !== 'IMG') return;
