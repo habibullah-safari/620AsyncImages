@@ -16,7 +16,7 @@ body {
   color: red;
   font-size: smaller;
   font-style: italic;
-  border: 1px, solid, blueviolet ;
+  border: 1px solid #8a2ce2 ;
   margin: 1em;
   padding: 20px;
 }

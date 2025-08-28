@@ -3,11 +3,13 @@
 const errorPara = document.getElementsByClassName('error')[0];
 const scoreButton = document.getElementById('score-button');
 scoreButton.addEventListener('click', displayChart);
+const imageSection = document.getElementById('images');
 //createScoreButton();
 
 let correctAnswers = 0;
 let incorrectAnswers = 0 ; 
 const gameDuration = 30000;
+const timer2 = 2000;
 const timer3 = 3000;
 const timer15 = 15000;
 const timer20 = 20000;
@@ -83,9 +85,9 @@ function fetchDogImage(element){
     fetch('https://dogdd.ceo/api/breeds/image/random')
       .then(response => {
         if(!response.ok){
+          element.src = './assets/originals/oops.jpg';
           errorPara.innertext = `response not OK !${response.statusText}`;
           throw new Error(`HTTP error! status: ${response.status}`);
-          
         }
         return response.json();
       })
@@ -102,6 +104,7 @@ function fetchDogImage(element){
       .catch( error => {
         console.error('fetch error', error);
         errorPara.textContent = `Error:${error.message}`;
+        element.src = './assets/originals/oops.jpg';
       });
   }
 
@@ -130,7 +133,7 @@ function fetchDogImage(element){
 
 
     function createBatch(){
-    const imageSection = document.getElementById('images');
+   
     
     const batchDiv = document.createElement('div');
 

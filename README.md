@@ -43,3 +43,5 @@ What if they want to check code style at the command-line?
 
 Cite external sources and what they helped you with. 
 (Please add comments above any code that was heavily inspired by external sources.)
+
+images source => https://www.istockphoto.com/vector/opps-pop-art-comic-book-text-speech-bubble-gm1248577451-363676334
