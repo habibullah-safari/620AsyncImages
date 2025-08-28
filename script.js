@@ -16,8 +16,7 @@ const timer3 = 3000;
 const timer15 = 15000;
 const timer20 = 20000;
 let fetchCounter = 0;
-
-
+const minimumLocalStorageCount = 20;
 
 function displayChart() {
   // this is a inline eslint setting to ignore the Chart global variable
@@ -81,47 +80,45 @@ function shuffleLocalStorage(maxSwaps = 20) {
   }
 }
 //=======================================================================
-function checkLocalStorage(){
-    console.log('checkLocalStorage invoked');
-    const localStorageKeys = [];
-    for(let index = 0; index < 4; index++){
-       localStorageKeys.push( (localStorage.key(index)) );
+function checkLocalStorage(element){
+  if (localStorage.length >= minimumLocalStorageCount ) {
+    const storedValues = [];
+    for (let index = 0; index < localStorage.length; index++){
+      storedValues.push(localStorage.getItem(localStorage.key(index)));
     }
-    
+    element.src = storedValues[ (Math.floor( Math.random() * localStorage.length ) ) ] ;
+    return true;
+  }
+    return false;
 }
 //=======================================================================
 function setLocalStorage(imageSrc){
-  localStorage.setItem(`fetchedImageSrc${fetchCounter}`, imageSrc);
+  localStorage.setItem(fetchCounter, imageSrc);
   fetchCounter++;
 }
-
+//=======================================================================
 function fetchDogImage(element){
-  fetch('https://dog.ceo/api/breeds/image/random')
-    .then(response => {
-      if(!response.ok){
+  if ( !checkLocalStorage(element) ){
+    fetch('https://dog.ceo/api/breeds/image/random')
+      .then(response => {
+        if(!response.ok){
+          element.src = './assets/originals/oops.jpg';
+          errorPara.innertext = `response not OK !${response.statusText}`;
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+    // data is the jsonified version of the response
+      .then(data =>{
+        element.src = data.message;
+        setLocalStorage(data.message);
+      })
+      .catch( error => {
+        console.error('fetch error', error);
+        errorPara.textContent = `Error:${error.message}`;
         element.src = './assets/originals/oops.jpg';
-        errorPara.innertext = `response not OK !${response.statusText}`;
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      return response.json();
-    })
-  // data is the jsonified version of the response
-      
-    .then(data =>{ 
-      //imageSection.appendChild(image);
-      //const image = document.createElement('img');
-      //imageSection.appendChild(image);
-
-      element.src = data.message;
-      setLocalStorage(data.message);
-      //errorPara.textContent = '';
-       
-    })
-    .catch( error => {
-      console.error('fetch error', error);
-      errorPara.textContent = `Error:${error.message}`;
-      element.src = './assets/originals/oops.jpg';
-    });
+      });
+  }
 }
 
 //const intervalId = setInterval(fetchDogImage, 2000);
