@@ -126,6 +126,7 @@ function fetchDogImage(element){
     const imageSection = document.getElementById('images');
     
     const batchDiv = document.createElement('div');
+
     batchDiv.classList.add('image-batch');
 
     const originalPic0 = document.createElement('img');
@@ -147,6 +148,7 @@ function fetchDogImage(element){
     fetchDogImage(originalPic2);
     imposterPic.src = "https://placebear.com/200/300";
 
+    // randomizing img appending
     const imageArray = [originalPic0,originalPic1, originalPic2, imposterPic];
     // Math.random() returns 0 to 1 
     // Math.random() - 0.5 returns -0.5 to +0.5 wich means a and b are going to have different values eachtime.
@@ -161,12 +163,14 @@ function fetchDogImage(element){
     batchDiv.addEventListener('click', (event)=> {
       if (event.target.tagName !== 'IMG') return;
 
-      const img = event.target;
-      if (img.dataset.clicked === 'true') return;
-      img.dataset.clicked = 'true';
+      const currentImage = event.target;
+      if (currentImage.dataset.clicked === 'true') return;
+      currentImage.dataset.clicked = 'true';
       if (event.target.classList.contains('imposter') ){
+        currentImage.style.borderColor = 'green';
         correctAnswers++;
       }else{
+        currentImage.style.borderColor = 'red'
         incorrectAnswers++;
       }
     });
