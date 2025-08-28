@@ -9,7 +9,7 @@ body {
 
 .child {
   border: 2px solid blueviolet;
-  border-radius: 8px;
+  border-radius: 20px;
 }
 
 .error {
@@ -46,6 +46,8 @@ body {
   justify-content: center;
   align-items: center;
   padding: 1em;
+  border-radius: 20px;
+  margin: .5em
 }
 
 .batch-item {
@@ -54,6 +56,7 @@ body {
   object-fit: cover;
   border: 0.5em solid transparent;
   border-radius: 20px;
+  margin: .5em;
 }
 #score-button{
   background-color: palegreen;
@@ -61,4 +64,11 @@ body {
   border: 0.5 solid aquamarine;
   padding: .5em;
 
+}
+header{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: gold;
 }
