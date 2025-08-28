@@ -1,6 +1,6 @@
 'use strict';
 
-localStorage.clear();
+//localStorage.clear();
 const errorPara = document.getElementsByClassName('error')[0];
 const scoreButton = document.getElementById('score-button');
 scoreButton.addEventListener('click', displayChart);
@@ -83,10 +83,11 @@ function shuffleLocalStorage(maxSwaps = 20) {
 //=======================================================================
 function checkLocalStorage(){
     console.log('checkLocalStorage invoked');
-    //const localStorageKeys = [1];
-    for(let index = 0; index < 10; index++){
-       console.log(localStorage.key(index));
+    const localStorageKeys = [];
+    for(let index = 0; index < 4; index++){
+       localStorageKeys.push( (localStorage.key(index)) );
     }
+    
 }
 //=======================================================================
 function setLocalStorage(imageSrc){
