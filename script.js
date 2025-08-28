@@ -160,6 +160,10 @@ function fetchDogImage(element){
 
     batchDiv.addEventListener('click', (event)=> {
       if (event.target.tagName !== 'IMG') return;
+
+      const img = event.target;
+      if (img.dataset.clicked === 'true') return;
+      img.dataset.clicked = 'true';
       if (event.target.classList.contains('imposter') ){
         correctAnswers++;
       }else{
