@@ -43,7 +43,7 @@ body {
 }
 
 .image-batch {
-  background-color: rgb(114, 175, 244);
+  background-color: rgb(120, 102, 128);
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
@@ -65,10 +65,10 @@ body {
 }
 .batch-item:hover{
   transform: scale(1.1);
-  border-color: dimgray;
+  border-color: rgb(130, 83, 168);
 }
 #score-button{
-  background-color: palegreen;
+  background-color: rgb(103, 76, 105);
   border-radius: 20px;
   border: 0.5 solid aquamarine;
   padding: .5em;
@@ -79,5 +79,12 @@ header{
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: gold;
+ 
+}
+
+.texts{
+ color: gold;
+ justify-self: center;
+ font-size : 1em;
+ font-weight: bold
 }

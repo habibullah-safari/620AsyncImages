@@ -3,6 +3,7 @@
 //localStorage.clear();
 const errorPara = document.getElementsByClassName('error')[0];
 const scoreButton = document.getElementById('score-button');
+scoreButton.classList.add('texts');
 scoreButton.addEventListener('click', displayChart);
 const imageSection = document.getElementById('images');
 //createScoreButton();
@@ -11,10 +12,10 @@ const imageSection = document.getElementById('images');
 let correctAnswers = 0;
 let incorrectAnswers = 0; 
 const gameDuration = 30000;
-const timer2 = 2000;
+//const timer2 = 2000;
 const timer3 = 3000;
-const timer15 = 15000;
-const timer20 = 20000;
+//const timer15 = 15000;
+//const timer20 = 20000;
 const timer25 = 25000;
 let fetchCounter = 0;
 const minimumLocalStorageCount = 20;
@@ -88,10 +89,10 @@ function checkLocalStorage(element){
     for (let index = 0; index < localStorage.length; index++){
       storedValues.push(localStorage.getItem(localStorage.key(index)));
     }
-    element.src = storedValues[ (Math.floor( Math.random() * localStorage.length ) ) ] ;
+    element.src = storedValues[ Math.floor( Math.random() * localStorage.length )  ];
     return true;
   }
-    return false;
+  return false;
 }
 //=======================================================================
 function setLocalStorage(imageSrc){
@@ -189,14 +190,25 @@ function createBatch(){
   imageSection.appendChild(batchDiv);
 }
 
+
 const batchInterval = setInterval(createBatch, timer3);
 setTimeout( ()=> {
   clearInterval(batchInterval);
 }, timer25);
 
 setTimeout( ()=>{
-  imageSection.remove();
+  //imageSection.remove();
+  while(imageSection.firstChild){
+    imageSection.removeChild(imageSection.firstChild);
+  }
+  displayEnd();
 }, gameDuration);
 
-
+function displayEnd(){
+  const resultParagraph = document.createElement('p');
+  resultParagraph.innerText = `game over ! You found ${correctAnswers} imposters` +
+  `and made ${incorrectAnswers} mistakes, click on score button to see results.`;
+  resultParagraph.classList.add('texts');
+  imageSection.appendChild(resultParagraph);
+}
   
