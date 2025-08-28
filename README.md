@@ -44,4 +44,8 @@ What if they want to check code style at the command-line?
 Cite external sources and what they helped you with. 
 (Please add comments above any code that was heavily inspired by external sources.)
 
-images source => https://www.istockphoto.com/vector/opps-pop-art-comic-book-text-speech-bubble-gm1248577451-363676334
+- images source => https://www.istockphoto.com/vector opps-pop-art-comic-book-text-speech-bubble-gm1248577451-363676334
+
+- documentations/ mostly syntax related => https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions
+
+- how to randomize an array => https://stackoverflow.com/questions/28671893/select-random-item-from-javascript-record-array-and-convert-it-to-array
