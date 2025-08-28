@@ -15,6 +15,7 @@ const timer2 = 2000;
 const timer3 = 3000;
 const timer15 = 15000;
 const timer20 = 20000;
+const timer25 = 25000;
 let fetchCounter = 0;
 const minimumLocalStorageCount = 20;
 
@@ -81,8 +82,9 @@ function shuffleLocalStorage(maxSwaps = 20) {
 }
 //=======================================================================
 function checkLocalStorage(element){
+  const storedValues = [];
   if (localStorage.length >= minimumLocalStorageCount ) {
-    const storedValues = [];
+    shuffleLocalStorage();
     for (let index = 0; index < localStorage.length; index++){
       storedValues.push(localStorage.getItem(localStorage.key(index)));
     }
@@ -103,6 +105,7 @@ function fetchDogImage(element){
       .then(response => {
         if(!response.ok){
           element.src = './assets/originals/oops.jpg';
+          errorPara.style.display = 'block';
           errorPara.innertext = `response not OK !${response.statusText}`;
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -115,13 +118,12 @@ function fetchDogImage(element){
       })
       .catch( error => {
         console.error('fetch error', error);
+        errorPara.style.display = 'block';
         errorPara.textContent = `Error:${error.message}`;
         element.src = './assets/originals/oops.jpg';
       });
   }
 }
-
-//const intervalId = setInterval(fetchDogImage, 2000);
 
 // setTimeout( ()=> {
 //   // stop calling 
@@ -129,7 +131,6 @@ function fetchDogImage(element){
 // }, timer15  );
 
 // function fetchImposterImage(imageElement){
-//   // fetch image 
 //   fetch('https://placebear.com/200/300')
 //     .then(response => {
 //       if(!response.ok){
@@ -144,7 +145,6 @@ function fetchDogImage(element){
 
 // }
 
-
 function createBatch(){
   const batchDiv = document.createElement('div');
 
@@ -158,19 +158,11 @@ function createBatch(){
   originalPic2.classList.add('batch-item');
   const imposterPic = document.createElement('img');
   imposterPic.classList.add('batch-item', 'imposter');
-    
-  // originalPic0.src = "./assets/originals/nature-0.jpg";
-  //originalPic1.src = "./assets/originals/nature-1.jpg";
-  //originalPic2.src = "./assets/originals/nature-2.jpg";
-  //imposterPic.src = "./assets/imposters/imposter-1.jpg";
-  
 
   fetchDogImage(originalPic0);
   fetchDogImage(originalPic1);
   fetchDogImage(originalPic2);
   imposterPic.src = 'https://placebear.com/200/300';
-
-  checkLocalStorage();
 
   // randomizing img appending
   const imageArray = [originalPic0, originalPic1, originalPic2, imposterPic];
@@ -179,11 +171,6 @@ function createBatch(){
   // are going to have different values eachtime.
   imageArray.sort( ()=> Math.random() - 0.5);
   imageArray.forEach(img => batchDiv.appendChild(img) );
-
-  // batchDiv.appendChild(originalPic0);
-  // batchDiv.appendChild(originalPic1);  
-  // batchDiv.appendChild(originalPic2);  
-  // batchDiv.appendChild(imposterPic);   
 
   batchDiv.addEventListener('click', (event)=> {
     if (event.target.tagName !== 'IMG') return;
@@ -199,22 +186,17 @@ function createBatch(){
       incorrectAnswers++;
     }
   });
-
   imageSection.appendChild(batchDiv);
 }
 
 const batchInterval = setInterval(createBatch, timer3);
 setTimeout( ()=> {
   clearInterval(batchInterval);
-}, timer15 );
+}, timer25);
 
 setTimeout( ()=>{
   imageSection.remove();
 }, gameDuration);
 
-// function createScoreButton(){
-//   const button = document.createElement('button');
-//   const main = document.getElement
-// }
 
   
