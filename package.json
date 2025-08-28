@@ -9,5 +9,8 @@
     "@stylistic/eslint-plugin": "^5.2.3",
     "eslint": "^9.34.0",
     "prettier": "3.6.2"
+  },
+  "dependencies": {
+    "globals": "^16.3.0"
   }
 }
