@@ -13,6 +13,7 @@ const timer2 = 2000;
 const timer3 = 3000;
 const timer15 = 15000;
 const timer20 = 20000;
+let fetchCounter = 0;
 
 
 
@@ -78,11 +79,16 @@ function shuffleLocalStorage(maxSwaps = 20) {
   }
 }
 //=======================================================================
+function setLocalStorage(imageSrc){
+  localStorage.setItem(`fetched image src ${fetchCounter}`, imageSrc);
+  fetchCounter++;
+}
+
 
 function fetchDogImage(element){
     // fetch image 
     
-    fetch('https://dogdd.ceo/api/breeds/image/random')
+    fetch('https://dog.ceo/api/breeds/image/random')
       .then(response => {
         if(!response.ok){
           element.src = './assets/originals/oops.jpg';
@@ -97,7 +103,9 @@ function fetchDogImage(element){
         //imageSection.appendChild(image);
         //const image = document.createElement('img');
         //imageSection.appendChild(image);
+
         element.src = data.message;
+        setLocalStorage(data.message);
         //errorPara.textContent = '';
        
       })
