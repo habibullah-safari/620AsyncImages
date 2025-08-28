@@ -1,7 +1,7 @@
 'use strict';
 
 const errorPara = document.getElementsByClassName('error');
-const scoreButton = document.getElementById('score');
+const scoreButton = document.getElementById('score-button');
 scoreButton.addEventListener('click', displayChart);
 //createScoreButton();
 
@@ -167,10 +167,10 @@ function fetchDogImage(element){
       if (currentImage.dataset.clicked === 'true') return;
       currentImage.dataset.clicked = 'true';
       if (event.target.classList.contains('imposter') ){
-        currentImage.style.borderColor = 'green';
+        currentImage.style.borderColor = 'palegreen';
         correctAnswers++;
       }else{
-        currentImage.style.borderColor = 'red'
+        currentImage.style.borderColor = 'crimson'
         incorrectAnswers++;
       }
     });

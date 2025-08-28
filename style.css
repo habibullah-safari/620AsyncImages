@@ -1,3 +1,6 @@
+body {
+  background-color: rgb(127, 114, 156);
+}
 .container {
   min-height: 50vh;
   max-width: 800px;
@@ -36,6 +39,7 @@
 }
 
 .image-batch {
+  background-color: rgb(114, 175, 244);
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
@@ -49,5 +53,12 @@
   height: 300px;
   object-fit: cover;
   border: 0.5em solid transparent;
-  border-radius: 8px;
+  border-radius: 20px;
+}
+#score-button{
+  background-color: palegreen;
+  border-radius: 20px;
+  border: 0.5 solid aquamarine;
+  padding: .5em;
+
 }
