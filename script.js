@@ -1,12 +1,17 @@
 'use strict';
 
-const errorPara = document.getElementsByClassName('error');
+const errorPara = document.getElementsByClassName('error')[0];
 const scoreButton = document.getElementById('score-button');
 scoreButton.addEventListener('click', displayChart);
 //createScoreButton();
 
 let correctAnswers = 0;
 let incorrectAnswers = 0 ; 
+const gameDuration = 30000;
+const timer3 = 3000;
+const timer15 = 15000;
+const timer20 = 20000;
+
 
 
 function displayChart() {
@@ -75,10 +80,12 @@ function shuffleLocalStorage(maxSwaps = 20) {
 function fetchDogImage(element){
     // fetch image 
     
-    fetch('https://dog.ceo/api/breeds/image/random')
+    fetch('https://dogdd.ceo/api/breeds/image/random')
       .then(response => {
         if(!response.ok){
+          errorPara.innertext = `response not OK !${response.statusText}`;
           throw new Error(`HTTP error! status: ${response.status}`);
+          
         }
         return response.json();
       })
@@ -103,7 +110,7 @@ function fetchDogImage(element){
   // setTimeout( ()=> {
   //   // stop calling 
   //   clearInterval(intervalId);
-  // }, 15000  );
+  // }, timer15  );
 
   // function fetchImposterImage(imageElement){
   //   // fetch image 
@@ -178,11 +185,14 @@ function fetchDogImage(element){
     imageSection.appendChild(batchDiv);
   }
 
-  const batchInterval = setInterval(createBatch, 3000);
+  const batchInterval = setInterval(createBatch, timer3);
   setTimeout( ()=> {
     clearInterval(batchInterval);
-  }, 15000 );
+  }, timer15 );
 
+setTimeout( ()=>{
+  imageSection.remove();
+}, gameDuration);
 
   // function createScoreButton(){
   //   const button = document.createElement('button');
