@@ -82,17 +82,14 @@ function shuffleLocalStorage(maxSwaps = 20) {
   }
 }
 //=======================================================================
-function checkLocalStorage(element){
-  const storedValues = [];
+function checkLocalStorage(){
   if (localStorage.length >= MINIMUMLOCALSTORAGECOUNT ) {
     shuffleLocalStorage();
-    for (let index = 0; index < localStorage.length; index++){
-      storedValues.push(localStorage.getItem(localStorage.key(index)));
-    }
-    element.src = storedValues[ Math.floor( Math.random() * localStorage.length )  ];
-    return true;
+    const randomIndex = Math.floor(Math.random() * localStorage.length);
+    const key = localStorage.key(randomIndex);
+    return localStorage.getItem(key);
   }
-  return false;
+  return null;
 }
 //=======================================================================
 function setLocalStorage(imageSrc){
@@ -100,10 +97,14 @@ function setLocalStorage(imageSrc){
   fetchCounter++;
 }
 //=======================================================================
-function fetchDogImage(element){
-  if ( !checkLocalStorage(element) ){
+// if ( !checkLocalStorage(element) ){
+        
+//         }
+
+function fetchDogImage(){
+  return new Promise( (resolve, reject) => {
     fetch('https://dog.ceo/api/breeds/image/random')
-      .then(response => {
+    .then(response => {
         if(!response.ok){
           element.src = './assets/originals/oops.jpg';
           errorPara.style.display = 'block';
@@ -112,10 +113,9 @@ function fetchDogImage(element){
         }
         return response.json();
       })
-    // data is the jsonified version of the response
       .then(data =>{
-        element.src = data.message;
         setLocalStorage(data.message);
+        resolve(data.message);
       })
       .catch( error => {
         console.error('fetch error', error);
@@ -123,7 +123,7 @@ function fetchDogImage(element){
         errorPara.textContent = `Error:${error.message}`;
         element.src = './assets/originals/oops.jpg';
       });
-  }
+  });
 }
 
 // setTimeout( ()=> {
