@@ -11,14 +11,14 @@ const imageSection = document.getElementById('images');
 
 let correctAnswers = 0;
 let incorrectAnswers = 0; 
-const gameDuration = 30000;
-//const timer2 = 2000;
-const timer3 = 3000;
-//const timer15 = 15000;
-//const timer20 = 20000;
-const timer25 = 25000;
+const GAMEDURATION = 30000;
+//const TIMER2 = 2000;
+const TIMER3 = 3000;
+//const TIMER15 = 15000;
+//const TIMER20 = 20000;
+const TIMER25 = 25000;
 let fetchCounter = 0;
-const minimumLocalStorageCount = 20;
+const MINIMUMLOCALSTORAGECOUNT = 20;
 
 function displayChart() {
   // this is a inline eslint setting to ignore the Chart global variable
@@ -84,7 +84,7 @@ function shuffleLocalStorage(maxSwaps = 20) {
 //=======================================================================
 function checkLocalStorage(element){
   const storedValues = [];
-  if (localStorage.length >= minimumLocalStorageCount ) {
+  if (localStorage.length >= MINIMUMLOCALSTORAGECOUNT ) {
     shuffleLocalStorage();
     for (let index = 0; index < localStorage.length; index++){
       storedValues.push(localStorage.getItem(localStorage.key(index)));
@@ -191,10 +191,10 @@ function createBatch(){
 }
 
 
-const batchInterval = setInterval(createBatch, timer3);
+const batchInterval = setInterval(createBatch, TIMER3);
 setTimeout( ()=> {
   clearInterval(batchInterval);
-}, timer25);
+}, TIMER25);
 
 setTimeout( ()=>{
   //imageSection.remove();
@@ -202,7 +202,7 @@ setTimeout( ()=>{
     imageSection.removeChild(imageSection.firstChild);
   }
   displayEnd();
-}, gameDuration);
+}, GAMEDURATION);
 
 function displayEnd(){
   const resultParagraph = document.createElement('p');
