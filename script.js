@@ -8,7 +8,7 @@ scoreButton.addEventListener('click', displayChart);
 const imageSection = document.getElementById('images');
 //createScoreButton();
 
-
+const NUMOFORIGINALS = 4;
 let correctAnswers = 0;
 let incorrectAnswers = 0; 
 const GAMEDURATION = 30000;
@@ -83,6 +83,7 @@ function shuffleLocalStorage(maxSwaps = 20) {
 }
 //=======================================================================
 function checkLocalStorage(){
+
   if (localStorage.length >= MINIMUMLOCALSTORAGECOUNT ) {
     shuffleLocalStorage();
     const randomIndex = Math.floor(Math.random() * localStorage.length);
@@ -106,7 +107,7 @@ function fetchDogImage(){
     fetch('https://dog.ceo/api/breeds/image/random')
     .then(response => {
         if(!response.ok){
-          element.src = './assets/originals/oops.jpg';
+          //element.src = './assets/originals/oops.jpg';
           errorPara.style.display = 'block';
           errorPara.innertext = `response not OK !${response.statusText}`;
           throw new Error(`HTTP error! status: ${response.status}`);
@@ -121,8 +122,36 @@ function fetchDogImage(){
         console.error('fetch error', error);
         errorPara.style.display = 'block';
         errorPara.textContent = `Error:${error.message}`;
-        element.src = './assets/originals/oops.jpg';
+        reject(error);
       });
+  });
+}
+
+function fetchBatch(NUMOFORIGINALS){
+  return new Promise( (resolve, reject) => {
+    const images = [];
+    let count = 0;
+
+    for (let index = 0; index < NUMOFORIGINALS; index++){
+      const urlFromStorage = checkLocalStorage();
+      if(urlFromStorage){
+        images.push(urlFromStorage);
+        count++;
+        if (count === NUMOFORIGINALS){
+          resolve(images);
+        }
+      }else{
+        fetchDogImage()
+        .then(url =>{
+          images.push(url);
+          count++;
+          if(count === NUMOFORIGINALS){
+            resolve(images);
+          }
+        })
+        .catch(error => reject(error));
+      }
+    }
   });
 }
 
@@ -148,47 +177,49 @@ function fetchDogImage(){
 
 function createBatch(){
   const batchDiv = document.createElement('div');
-
   batchDiv.classList.add('image-batch');
 
-  const originalPic0 = document.createElement('img');
-  originalPic0.classList.add('batch-item');
-  const originalPic1 = document.createElement('img');
-  originalPic1.classList.add('batch-item');
-  const originalPic2 = document.createElement('img');
-  originalPic2.classList.add('batch-item');
-  const imposterPic = document.createElement('img');
-  imposterPic.classList.add('batch-item', 'imposter');
+  fetchBatch(NUMOFORIGINALS )
+    .then(originalUrls => {
+      originalUrls.push('https://placebear.com/200/300');
+      originalUrls.sort(()=> Math.random() - 0.5);
 
-  fetchDogImage(originalPic0);
-  fetchDogImage(originalPic1);
-  fetchDogImage(originalPic2);
-  imposterPic.src = 'https://placebear.com/200/300';
+      originalUrls.forEach( url => {
+        const originalPic = document.createElement('img');
+        originalPic.classList.add('batch-item');
+        if(url.includes('placebear')){
+          originalPic.classList.add('imposter');
+          originalPic.src = url;
+        }
+          batchDiv.appendChild(originalPic);
+      });
 
-  // randomizing img appending
-  const imageArray = [originalPic0, originalPic1, originalPic2, imposterPic];
   // Math.random() returns 0 to 1 
   // Math.random() - 0.5 returns -0.5 to +0.5 wich means a and b 
   // are going to have different values eachtime.
-  imageArray.sort( ()=> Math.random() - 0.5);
-  imageArray.forEach(img => batchDiv.appendChild(img) );
+  // imageArray.sort( ()=> Math.random() - 0.5);
+  // imageArray.forEach(img => batchDiv.appendChild(img) );
 
-  batchDiv.addEventListener('click', (event)=> {
-    if (event.target.tagName !== 'IMG') return;
+      batchDiv.addEventListener('click', (event)=> {
+        if (event.target.tagName !== 'IMG') return;
 
-    const currentImage = event.target;
-    if (currentImage.dataset.clicked === 'true') return;
-    currentImage.dataset.clicked = 'true';
-    if (event.target.classList.contains('imposter') ){
-      currentImage.style.borderColor = 'palegreen';
-      correctAnswers++;
-    }else{
-      currentImage.style.borderColor = 'crimson';
-      incorrectAnswers++;
-    }
-  });
-  imageSection.appendChild(batchDiv);
-}
+        const currentImage = event.target;
+        if (currentImage.dataset.clicked === 'true') return;
+        currentImage.dataset.clicked = 'true';
+        if (event.target.classList.contains('imposter') ){
+          currentImage.style.borderColor = 'palegreen';
+          correctAnswers++;
+        }else{
+          currentImage.style.borderColor = 'crimson';
+          incorrectAnswers++;
+        }
+      });
+      imageSection.appendChild(batchDiv);
+    })
+    .catch(error => {
+      console.log('Batch fetch error ', error);
+    });
+  }
 
 
 const batchInterval = setInterval(createBatch, TIMER3);
