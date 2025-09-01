@@ -181,7 +181,8 @@ function createBatch(){
 
   fetchBatch(NUMOFORIGINALS )
     .then(originalUrls => {
-      originalUrls.push('https://placebear.com/200/300');
+      const imposterIndex = Math.floor(Math.random() * originalUrls.length);
+      originalUrls[imposterIndex] = 'https://placebear.com/200/300';
       originalUrls.sort(()=> Math.random() - 0.5);
 
       originalUrls.forEach( url => {
@@ -191,12 +192,13 @@ function createBatch(){
           originalPic.classList.add('imposter');
         }
         originalPic.src = url;
-          batchDiv.appendChild(originalPic);
+        batchDiv.appendChild(originalPic);
       });
 
   // Math.random() returns 0 to 1 
   // Math.random() - 0.5 returns -0.5 to +0.5 wich means a and b 
   // are going to have different values eachtime.
+
   // imageArray.sort( ()=> Math.random() - 0.5);
   // imageArray.forEach(img => batchDiv.appendChild(img) );
 
