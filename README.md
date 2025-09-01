@@ -1,7 +1,7 @@
 
 👉 Assignment spec is at <https://dawsoncollege.gitlab.io/520JS/520-Web/assessment/01_a1_event_loop_promise_fetch/01_a1_spec.html>
 
-# Descriptive title of your app
+#  Imposter Image Game
 
 Habibullah Safari
 
@@ -12,7 +12,12 @@ Briefly summarize what this app does.
 Please include a screenshot (save the image file in your repo and then 
 embed it using markdown syntax so it displays when someone visits your repo on GitLab)
 
-* This web app is going to be a game of spotting an imposter image out of an image batch.
+* This web app is going to be a game of spotting an imposter image out of an image batch of pictures. 
+* Each batch contains 4 images: 3 originals fetched from the Dog API and 1 impostor from Placebear.
+* Users select images they think are impostors, and their score is tracked.
+* The score button shows correct vs incorrect selections.
+
+![Game Screenshot](assets/screenshots/screenshot.png)
 
 ### Stakeholder Requirements
 
@@ -20,7 +25,10 @@ This is where you should document your understanding of requirements ('the spec'
 
 * As far as I understood the Stakeholder requires an interactive web page where the user can play an imposter game. which means the user is shown batchese of 4 pictures which are fetched from APIs to indicate the imposter one out of 4. And then the user can select 1 or many pictures then click on the score button which will show either the answer is correct or not. The game ends when all the images are cleared from the screen. The score is always possible to check during the game. 
 
+* 
 ### Fetching APIs 
+* primary API: https://dog.ceo/api/breeds/image/random
+* Secondary API: https://placebear.com/200/300
 * fetch and make batches of 4 timing
 * handle no response
 * handle error in fetch
@@ -38,7 +46,10 @@ This is where you should document your understanding of requirements ('the spec'
 What does someone have to do to set up and run the app locally after they clone the repo?
 What if they want to check code style at the command-line?
 
-* After cloning the project one should ...
+* After cloning the project one should cd into the Assignement1 folder and 
+    * npm install => to install all dependencies listed in package.json
+    * npm run lint => runs eslint to check all files in the current folder against eslint rules like indentations etc and reports them.
+    * npx eslint --fix . =>  to fix all the errors that can be solved safely like missing semi colons etc. 
 ## Credits
 
 Cite external sources and what they helped you with. 

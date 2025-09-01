@@ -109,7 +109,7 @@ function fetchDogImage(){
         if(!response.ok){
           //element.src = './assets/originals/oops.jpg';
           errorPara.style.display = 'block';
-          errorPara.innertext = `response not OK !${response.statusText}`;
+          errorPara.innerText = `response not OK !${response.statusText}`;
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         return response.json();
@@ -250,7 +250,7 @@ setTimeout( ()=>{
 function displayEnd(){
   const resultParagraph = document.createElement('p');
   resultParagraph.innerText = `game over ! You found ${correctAnswers} imposters` +
-  `and made ${incorrectAnswers} mistakes, click on score button to see results.`;
+  ` and made ${incorrectAnswers} mistakes, click on score button to see results.`;
   resultParagraph.classList.add('texts');
   imageSection.appendChild(resultParagraph);
 }
