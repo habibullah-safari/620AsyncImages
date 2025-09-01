@@ -189,8 +189,8 @@ function createBatch(){
         originalPic.classList.add('batch-item');
         if(url.includes('placebear')){
           originalPic.classList.add('imposter');
-          originalPic.src = url;
         }
+        originalPic.src = url;
           batchDiv.appendChild(originalPic);
       });
 
