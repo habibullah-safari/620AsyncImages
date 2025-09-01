@@ -18,7 +18,7 @@ const TIMER3 = 3000;
 //const TIMER20 = 20000;
 const TIMER25 = 25000;
 let fetchCounter = 0;
-const MINIMUMLOCALSTORAGECOUNT = 20;
+const MINIMUMLOCALSTORAGECOUNT = 30;
 
 function displayChart() {
   // this is a inline eslint setting to ignore the Chart global variable
@@ -139,9 +139,17 @@ function fetchBatch(NUMOFORIGINALS){
     }
 
     function handleUrlCount(url){
-      images.push(url);
-      count++;
-      checkDone();
+      // check for duplicates first
+      if(!images.includes(url)){
+        images.push(url);
+        count++;
+        checkDone();
+      }else{
+        fetchDogImage()
+          .then(handleUrlCount)
+          .catch(error => reject(error));
+      }
+
     } 
 
     for (let index = 0; index < NUMOFORIGINALS; index++){
