@@ -29,7 +29,7 @@ This is where you should document your understanding of requirements ('the spec'
 ### Fetching APIs 
 * primary API: https://dog.ceo/api/breeds/image/random
 * Secondary API: https://placebear.com/200/300
-* fetch and make batches of 4 timing
+* fetch and make batches of 4 => used custom promise 
 * handle no response
 * handle error in fetch
 * handling promises  
@@ -44,8 +44,9 @@ This is where you should document your understanding of requirements ('the spec'
 ## Setup
 
 What does someone have to do to set up and run the app locally after they clone the repo?
-What if they want to check code style at the command-line?
+* cd into Assignment1 folder and open the index.html directly 
 
+What if they want to check code style at the command-line?
 * After cloning the project one should cd into the Assignement1 folder and 
     * npm install => to install all dependencies listed in package.json
     * npm run lint => runs eslint to check all files in the current folder against eslint rules like indentations etc and reports them.
