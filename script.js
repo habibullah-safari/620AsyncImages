@@ -105,7 +105,7 @@ function setLocalStorage(imageSrc){
 function fetchDogImage(){
   return new Promise( (resolve, reject) => {
     fetch('https://dog.ceo/api/breeds/image/random')
-    .then(response => {
+      .then(response => {
         if(!response.ok){
           //element.src = './assets/originals/oops.jpg';
           errorPara.style.display = 'block';
@@ -132,24 +132,26 @@ function fetchBatch(NUMOFORIGINALS){
     const images = [];
     let count = 0;
 
+    function checkDone(){
+      if (count === NUMOFORIGINALS){
+        resolve(images);
+      }
+    }
+
+    function handleUrlCount(url){
+      images.push(url);
+      count++;
+      checkDone();
+    } 
+
     for (let index = 0; index < NUMOFORIGINALS; index++){
       const urlFromStorage = checkLocalStorage();
       if(urlFromStorage){
-        images.push(urlFromStorage);
-        count++;
-        if (count === NUMOFORIGINALS){
-          resolve(images);
-        }
+        handleUrlCount(urlFromStorage);
       }else{
         fetchDogImage()
-        .then(url =>{
-          images.push(url);
-          count++;
-          if(count === NUMOFORIGINALS){
-            resolve(images);
-          }
-        })
-        .catch(error => reject(error));
+          .then(handleUrlCount) 
+          .catch(error => reject(error));
       }
     }
   });
@@ -195,12 +197,12 @@ function createBatch(){
         batchDiv.appendChild(originalPic);
       });
 
-  // Math.random() returns 0 to 1 
-  // Math.random() - 0.5 returns -0.5 to +0.5 wich means a and b 
-  // are going to have different values eachtime.
+      // Math.random() returns 0 to 1 
+      // Math.random() - 0.5 returns -0.5 to +0.5 wich means a and b 
+      // are going to have different values eachtime.
 
-  // imageArray.sort( ()=> Math.random() - 0.5);
-  // imageArray.forEach(img => batchDiv.appendChild(img) );
+      // imageArray.sort( ()=> Math.random() - 0.5);
+      // imageArray.forEach(img => batchDiv.appendChild(img) );
 
       batchDiv.addEventListener('click', (event)=> {
         if (event.target.tagName !== 'IMG') return;
@@ -219,9 +221,9 @@ function createBatch(){
       imageSection.appendChild(batchDiv);
     })
     .catch(error => {
-      console.log('Batch fetch error ', error);
+      console.error('Batch fetch error ', error);
     });
-  }
+}
 
 
 const batchInterval = setInterval(createBatch, TIMER3);
