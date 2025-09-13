@@ -120,25 +120,22 @@ function setLocalStorage(imageSrc){
  * returns a promise resolving with the image URL.
  */
 function fetchDogImage(){
-  return new Promise( (resolve, reject) => {
-    fetch('https://dog.ceo/api/breeds/image/random')
-      .then(response => {
-        if(!response.ok){
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then(data =>{
-        setLocalStorage(data.message);
-        resolve(data.message);
-      })
-      .catch( error => {
-        console.error('fetch error', error);
-        errorPara.style.display = 'block';
-        errorPara.textContent = `Error:${error.message}`;
-        reject(error);
-      });
-  });
+  fetch('https://dog.ceo/api/breeds/image/random')
+    .then(response => {
+      if(!response.ok){
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return response.json();
+    })
+    .then(data =>{
+      setLocalStorage(data.message);
+      return data.message;
+    })
+    .catch( error => {
+      console.error('fetch error', error);
+      errorPara.style.display = 'block';
+      errorPara.textContent = `Error:${error.message}`;
+    });
 }
 
 /**
