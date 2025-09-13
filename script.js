@@ -33,6 +33,8 @@ const TIMER25 = 25000;
 let fetchCounter = 0;
 const MINIMUMLOCALSTORAGECOUNT = 30;
 const localStorageKeyIndex = 0;
+const usedImages = new Set();
+
 function displayChart() {
   // this is a inline eslint setting to ignore the Chart global variable
   /* global Chart */
@@ -150,13 +152,15 @@ function fetchBatch(NUMOFORIGINALS){
 
     function checkDone(){
       if (count === NUMOFORIGINALS){
+        // keep track of urls across the batches
+        images.forEach(url => usedImages.add(url));
         resolve(images);
       }
     }
 
     function handleUrlCount(url){
-      // check for duplicates first
-      if(!images.includes(url)){
+      // check for duplicates in batch    and    across other batches
+      if(!images.includes(url) && !usedImages.has(url)){
         images.push(url);
         count++;
         checkDone();
@@ -170,9 +174,8 @@ function fetchBatch(NUMOFORIGINALS){
     } 
     // filling the batch
     for (let index = 0; index < NUMOFORIGINALS; index++){
-
       const urlFromStorage = checkLocalStorage();
-      if(urlFromStorage){
+      if(urlFromStorage && !usedImages.has(urlFromStorage)){
         handleUrlCount(urlFromStorage);
       }else{
         // pause between each fetch 
