@@ -2,13 +2,22 @@
 <html>
   <head>
     <title>Assignment 1</title>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="script.js"></script> 
+    
+    <link rel="stylesheet" href="style.css">
+
   </head>
   <body>
-    <main>
-      <h1>Silly Game by YOUR NAME</h1>
-      <p>
-        Here are some images. Choose the odd one out before time runs out.
-      </p>
+    <main> 
+      <header>
+        <h1 class="texts">Silly Game by Habib</h1>
+        <p class="texts">
+          Here are some images. Choose the odd one out before time runs out.
+        </p>
+      </header>
+      <button id="score-button">Score</button>
       <p class="error"></p>
       <div class="container">
         <section class="child" id="images"></section>
