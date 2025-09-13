@@ -27,7 +27,7 @@ const imageSection = document.getElementById('images');
 const NUMOFORIGINALS = 4;
 let correctAnswers = 0;
 let incorrectAnswers = 0; 
-const GAMEDURATION = 30000;
+const GAMEDURATION = 35000;
 //const TIMER2 = 2000;
 const TIMER3 = 3000;
 //const TIMER15 = 15000;
@@ -188,7 +188,7 @@ function fetchBatch(NUMOFORIGINALS){
           .then(url => handleUrlCount(url)) 
           .catch(error => reject(error));
           // this would fire the fetches in 0, 2, 4,6 seconds  
-        }, index * 2000);
+        }, index * 1000);
       }
     }
   });
