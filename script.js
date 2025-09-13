@@ -28,14 +28,11 @@ const NUMOFORIGINALS = 4;
 let correctAnswers = 0;
 let incorrectAnswers = 0; 
 const GAMEDURATION = 35000;
-//const TIMER2 = 2000;
 const TIMER3 = 3000;
-//const TIMER15 = 15000;
-//const TIMER20 = 20000;
 const TIMER25 = 25000;
 let fetchCounter = 0;
 const MINIMUMLOCALSTORAGECOUNT = 30;
-
+const localStorageKeyIndex = 0;
 function displayChart() {
   // this is a inline eslint setting to ignore the Chart global variable
   /* global Chart */
@@ -104,9 +101,10 @@ function shuffleLocalStorage(maxSwaps = 20) {
 function checkLocalStorage(){
   if (localStorage.length >= MINIMUMLOCALSTORAGECOUNT ) {
     shuffleLocalStorage();
-    const randomIndex = Math.floor(Math.random() * localStorage.length);
-    const key = localStorage.key(randomIndex);
-    return localStorage.getItem(key);
+    //const randomIndex = Math.floor(Math.random() * localStorage.length);
+    //const key = localStorage.key(randomIndex);
+
+    return localStorage.getItem(localStorageKeyIndex);
   }
   return null;
 }
