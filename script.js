@@ -188,7 +188,7 @@ function fetchBatch(NUMOFORIGINALS){
           .then(url => handleUrlCount(url)) 
           .catch(error => reject(error));
           // this would fire the fetches in 0, 2, 4,6 seconds  
-        }, index * 1000);
+        }, index * 2000);
       }
     }
   });
