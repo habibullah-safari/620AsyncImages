@@ -176,7 +176,7 @@ function fetchBatch(NUMOFORIGINALS){
     // filling the batch
     for (let index = 0; index < NUMOFORIGINALS; index++){
       const urlFromStorage = checkLocalStorage();
-      if(urlFromStorage && (!usedImages.has(urlFromStorage))){
+      if(urlFromStorage && !usedImages.has(urlFromStorage)){
         handleUrlCount(urlFromStorage);
       }else{
         // pause between each fetch 
