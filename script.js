@@ -122,7 +122,7 @@ function setLocalStorage(imageSrc){
  * returns a promise resolving with the image URL.
  */
 function fetchDogImage(){
-  fetch('https://dog.ceo/api/breeds/image/random')
+  return fetch('https://dog.ceo/api/breeds/image/random')
     .then(response => {
       if(!response.ok){
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -137,6 +137,7 @@ function fetchDogImage(){
       console.error('fetch error', error);
       errorPara.style.display = 'block';
       errorPara.textContent = `Error:${error.message}`;
+      throw error;
     });
 }
 
@@ -175,7 +176,7 @@ function fetchBatch(NUMOFORIGINALS){
     // filling the batch
     for (let index = 0; index < NUMOFORIGINALS; index++){
       const urlFromStorage = checkLocalStorage();
-      if(urlFromStorage && !usedImages.has(urlFromStorage)){
+      if(urlFromStorage && (!usedImages.has(urlFromStorage))){
         handleUrlCount(urlFromStorage);
       }else{
         // pause between each fetch 
@@ -183,8 +184,8 @@ function fetchBatch(NUMOFORIGINALS){
           fetchDogImage()
             .then(url => handleUrlCount(url)) 
             .catch(error => reject(error));
-          // this would fire the fetches in 0, 2, 4,6 seconds  
-        }, index * 2000);
+          // this would fire the fetches in 0, 1, 2, 3 seconds  
+        }, index * 1000);
       }
     }
   });
