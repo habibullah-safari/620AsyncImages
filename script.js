@@ -185,8 +185,8 @@ function fetchBatch(NUMOFORIGINALS){
         // pause between each fetch 
         setTimeout(() => {
           fetchDogImage()
-          .then(url => handleUrlCount(url)) 
-          .catch(error => reject(error));
+            .then(url => handleUrlCount(url)) 
+            .catch(error => reject(error));
           // this would fire the fetches in 0, 2, 4,6 seconds  
         }, index * 2000);
       }
@@ -199,7 +199,7 @@ function fetchBatch(NUMOFORIGINALS){
 function getRandomSize(minSize = 100, maxSize = 300){
   const width = Math.floor( Math.random() * (maxSize - minSize + 1)) + minSize;
   const height = Math.floor( Math.random() * (maxSize - minSize + 1 )) + minSize;
-  return {width, height} ;
+  return {width, height};
 }
 /**
  * Create a batch of 4 images:
