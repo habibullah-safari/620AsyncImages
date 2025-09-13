@@ -177,13 +177,18 @@ function fetchBatch(NUMOFORIGINALS){
     } 
     // filling the batch
     for (let index = 0; index < NUMOFORIGINALS; index++){
+
       const urlFromStorage = checkLocalStorage();
       if(urlFromStorage){
         handleUrlCount(urlFromStorage);
       }else{
-        fetchDogImage()
+        // pause between each fetch 
+        setTimeout(() => {
+          fetchDogImage()
           .then(url => handleUrlCount(url)) 
           .catch(error => reject(error));
+          // this would fire the fetches in 0, 2, 4,6 seconds  
+        }, index * 2000);
       }
     }
   });
