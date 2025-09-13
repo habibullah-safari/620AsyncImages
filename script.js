@@ -194,6 +194,14 @@ function fetchBatch(NUMOFORIGINALS){
   });
 }
 /**
+ * fetch randomize sized bear images
+ */
+function getRandomSize(minSize = 100, maxSize = 300){
+  const width = Math.floor( Math.random() * (maxSize - minSize + 1)) + minSize;
+  const height = Math.floor( Math.random() * (maxSize - minSize + 1 )) + minSize;
+  return {width, height} ;
+}
+/**
  * Create a batch of 4 images:
  * - 4 from Dog API (or cache)
  * - replaces 1 of them with imposter from Placebear
@@ -206,8 +214,9 @@ function createBatch(){
   fetchBatch(NUMOFORIGINALS )
     .then(originalUrls => {
       // insert imposter randomly
+      const {width, height} = getRandomSize();
       const imposterIndex = Math.floor(Math.random() * originalUrls.length);
-      originalUrls[imposterIndex] = 'https://placebear.com/200/300';
+      originalUrls[imposterIndex] = `https://placebear.com/${width}/${height}`;
       // random comparator trick
       // taken from stackoverflow
       // Math.random() returns 0 to 1 
