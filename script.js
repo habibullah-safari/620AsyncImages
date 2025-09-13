@@ -27,7 +27,7 @@ const imageSection = document.getElementById('images');
 const NUMOFORIGINALS = 4;
 let correctAnswers = 0;
 let incorrectAnswers = 0; 
-const GAMEDURATION = 35000;
+const GAMEDURATION = 50000;
 const TIMER3 = 3000;
 const TIMER25 = 25000;
 let fetchCounter = 0;
@@ -261,7 +261,7 @@ setTimeout( ()=> {
   clearInterval(batchInterval);
 }, TIMER25);
 
-// remove batches and call displayEnd func after 30 seconds
+// remove batches and call displayEnd func after GAMEDURATION seconds
 setTimeout( ()=>{
   while(imageSection.firstChild){
     imageSection.removeChild(imageSection.firstChild);
