@@ -126,8 +126,6 @@ function fetchDogImage(){
     fetch('https://dog.ceo/api/breeds/image/random')
       .then(response => {
         if(!response.ok){
-          errorPara.style.display = 'block';
-          errorPara.innerText = `response not OK !${response.statusText}`;
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         return response.json();
